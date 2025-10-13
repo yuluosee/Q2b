@@ -6,3 +6,6 @@ To run start.sh
 
 All pip is in the requirements.txt
 If the script does not install the pip, you will need to manually install the pip
+
+Ensure MongoDB is online and connected to the local server.
+The app will create the database if sg_library is empty.
