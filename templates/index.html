@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block title %}SG Library{% endblock %}
+
+{% block content %}
+<div class="px-0 py-3 container-fluid">
+
+    <!-- Search bar -->
+    <div class="mb-3">
+        <div class="p-2 w-100" style="background-color: #c8e6c9; border-radius: 5px; color: #9caf88;">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <div id="num-titles" class="text-black fw-bold mb-2 mb-md-0">
+                    Number of titles: {{ num_titles }}
+                </div>
+                <form class="d-flex align-items-center" method="GET" action="{{ url_for('index') }}">
+                    <label for="category" class="me-2 text-black fw-bold my-auto">Category</label>
+                    <select class="form-select me-2" id="category" name="category" style="width: auto;">
+                        <option value="All" {% if selected_category == 'All' %}selected{% endif %}>All</option>
+                        <option value="Children" {% if selected_category == 'Children' %}selected{% endif %}>Children</option>
+                        <option value="Teens" {% if selected_category == 'Teens' %}selected{% endif %}>Teens</option>
+                        <option value="Adult" {% if selected_category == 'Adult' %}selected{% endif %}>Adult</option>
+                    </select>
+                    <button type="submit" class="btn btn-success">
+                        Search
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Book Listings -->
+    <div class="w-100">
+        {% for book in all_books %}
+        <div class="book-card bg-white p-3 mb-3" style="border-radius: 5px;">
+
+            <div class="d-flex flex-row flex-wrap align-items-start gap-3">
+
+                <div class="book-cover flex-shrink-0 text-center">
+                    <img src="{{ book.url }}" alt="{{ book.title }}" class="img-fluid" style="max-width: 180px; border-radius: 5px;">
+                </div>
+
+                <div class="book-details flex-grow-1 d-flex flex-column">
+                    <h4 class="mb-1">{{ book.title }}</h4>
+                    <h5 class="mb-2">By {{ book.authors | join(', ') }}</h5>
+                    <p class="mb-1">Category: {{ book.category }}{% if book.genres %}, {{ book.genres | join(', ') }}{% endif %}</p>
+                    <p class="mb-1">Pages: {{ book.pages }}</p>
+                    <p class="mb-1">{{ book.description[0] }}</p>
+                    <p>{{ book.description[-1] }}</p>
+                </div>
+
+            </div>
+
+            <div class="mt-3 w-100 text-end">
+                <a href="{{ url_for('book_details', title=book.title) }}" class="btn" style="background-color: #2e7d32; color: #fff;">
+                    More Details
+                </a>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<!-- Responsive Styling -->
+<style>
+.book-card {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.book-cover {
+    flex: 0 0 180px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.book-cover img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.book-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Very small screens (<576px): stack vertically */
+@media (max-width: 575.98px) {
+    .book-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .book-cover {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    .book-cover img {
+        width: 100%;
+        height: auto;
+        max-height: 350px;
+    }
+
+    .book-details {
+        padding-left: 0 !important;
+    }
+
+    .book-details .text-end {
+        text-align: center !important;
+    }
+}
+</style>
+
+{% endblock %}

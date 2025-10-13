@@ -1,0 +1,8 @@
+To run start.sh
+
+1. Start terminal and run: chmod +x start.sh
+
+2. Execute using: ./start.sh
+
+All pip is in the requirements.txt
+If the script does not install the pip, you will need to manually install the pip

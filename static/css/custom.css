@@ -1,0 +1,59 @@
+/* Make the wrapper and sidebar 100% height */
+html, body {
+    height: 100%;
+}
+
+#wrapper {
+    display: flex;
+    min-height: 100vh; /* full viewport height */
+}
+
+#sidebar-wrapper {
+    min-width: 300px; /* wider sidebar (two columns width) */
+    max-width: 300px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0; /* remove extra padding around content */
+}
+
+/* Collapse sidebar on small screens */
+@media (max-width: 768px) {
+    #sidebar-wrapper {
+        display: none;
+        position: fixed;
+        z-index: 999;
+        height: 100vh;
+    }
+}
+
+/* Page content full width on small screens */
+@media (max-width: 768px) {
+#page-content-wrapper {
+    flex: 1; /* take remaining space */
+    padding: 20px; /* optional main content spacing */
+}
+}
+
+/* Sidebar heading */
+.sidebar-heading {
+    color: white;
+}
+
+#sidebar-wrapper .list-group-item {
+    font-size: 1.5rem; /* slightly larger than default, adjust as needed */
+}
+
+/* Divider line */
+hr {
+    border-top: 1px solid white;
+}
+
+/* Sidebar links */
+.list-group-item {
+    border: none;
+}
+
+.list-group-item:hover {
+    background-color: #343a40;
+}
